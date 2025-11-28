@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FlySmart — Flight Search</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0066ff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FS</div>
+      <div>
+        <div class="brand-title">FlySmart</div>
+        <div class="brand-sub">Simple white & blue flight search</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#search" class="badge">10% OFF</a>
+      <a href="#popular">Popular</a>
+      <a href="#results">Results</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- HERO WITH BACKGROUND VIDEO -->
+    <section class="hero" id="search">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="https://www.pexels.com/download/video/3678380/" type="video/mp4">
+      </video>
+
+      <div class="hero-overlay">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <h1>Book flights at the best prices</h1>
+            <p>10% discount · 24/7 support · Secure and fast booking.</p>
+          </div>
+
+          <!-- SEARCH CARD -->
+          <form id="searchForm" class="search-card">
+            <div class="field">
+              <label for="from">From</label>
+              <input
+                id="from"
+                name="from"
+                placeholder="City or airport (e.g. Delhi, DEL)"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="to">To</label>
+              <input
+                id="to"
+                name="to"
+                placeholder="City or airport (e.g. Dubai, DXB)"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+
+            <div class="field field-small">
+              <label for="passengers">Passengers</label>
+              <select id="passengers" name="passengers">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4+</option>
+              </select>
+            </div>
+
+            <div class="field field-small">
+              <label for="cls">Class</label>
+              <select id="cls" name="cls">
+                <option>Economy</option>
+                <option>Business</option>
+              </select>
+            </div>
+
+            <button class="cta" type="submit">Search Flights</button>
+          </form>
+
+          <!-- API STATUS -->
+          <div id="searchStatus" class="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR DUBAI / BALI / SINGAPORE -->
+    <section class="section" id="popular">
+      <h2>Popular International Deals</h2>
+      <p class="section-note">
+        Fixed sample prices — sirf dikhane ke liye (static cards).
+      </p>
+
+      <div class="deals-grid">
+        <article class="deal">
+          <div class="deal-route">Mumbai → Dubai</div>
+          <div class="deal-price">₹14,999</div>
+          <div class="deal-meta">Non-stop · Approx 3h 30m</div>
+        </article>
+
+        <article class="deal">
+          <div class="deal-route">Delhi → Bali (DPS)</div>
+          <div class="deal-price">₹24,999</div>
+          <div class="deal-meta">1 stop · Approx 9h 00m</div>
+        </article>
+
+        <article class="deal">
+          <div class="deal-route">Delhi → Singapore (SIN)</div>
+          <div class="deal-price">₹19,499</div>
+          <div class="deal-meta">Non-stop · Approx 5h 30m</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- API RESULTS -->
+    <section class="section" id="results">
+      <h2>Search results</h2>
+      <p class="section-note">
+        Distance & duration via AeroDataBox API, sample price JavaScript se calculate hota hai.
+      </p>
+      <div id="apiResults" class="results-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>© 2025 FlySmart · Demo using AeroDataBox (RapidAPI)</span>
+      <span>For learning & testing only.</span>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
